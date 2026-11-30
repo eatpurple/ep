@@ -33,37 +33,97 @@
             position: relative;
         }
 
-        .sparkle-item {
-            position: absolute;
-            color: #FFFFFF;
-            font-size: 15px;
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 0 12px rgba(157, 150, 244, 0.9);
-            animation: twinkle 1.5s infinite alternate ease-in-out;
-            pointer-events: none;
+        /* 프로필 섹션 */
+        .profile-card {
+            width: 100%;
+            background-color: #F5F3FE;
+            border: 2.5px solid #9D96F4;
+            border-radius: 20px;
+            padding: 0 24px 22px 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .sparkle-profile-wrapper {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin-top: -50px;
+            flex-shrink: 0;
             z-index: 5;
         }
 
-        .sparkle-1 { animation-delay: 0s; }
-        .sparkle-2 { font-size: 11px; animation-delay: 0.4s; }
-        .sparkle-3 { font-size: 12px; animation-delay: 0.8s; }
-        .sparkle-4 { font-size: 14px; animation-delay: 1.2s; }
-
-        @keyframes orbitOval {
-            0%   { left: 50%; top: 14%; transform: translate(-50%, -50%); }
-            25%  { left: 92%; top: 50%; transform: translate(-50%, -50%); }
-            50%  { left: 50%; top: 86%; transform: translate(-50%, -50%); }
-            75%  { left: 8%;  top: 50%; transform: translate(-50%, -50%); }
-            100% { left: 50%; top: 14%; transform: translate(-50%, -50%); }
+        .sparkle-ring {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            width: 130px;
+            height: 130px;
+            pointer-events: none;
+            animation: rotateSparkle 10s linear infinite;
+            z-index: 10;
         }
 
-        .banner-sparkle-1 { animation: orbitOval 8s linear infinite, twinkle 1.5s infinite alternate ease-in-out; }
-        .banner-sparkle-2 { animation: orbitOval 8s linear -2s infinite, twinkle 1.5s infinite alternate ease-in-out; }
-        .banner-sparkle-3 { animation: orbitOval 8s linear -4s infinite, twinkle 1.5s infinite alternate ease-in-out; }
-        .banner-sparkle-4 { animation: orbitOval 8s linear -6s infinite, twinkle 1.5s infinite alternate ease-in-out; }
+        .sparkle-item {
+            position: absolute;
+            color: #B5ADFF;
+            font-size: 14px;
+            text-shadow: 0 0 6px rgba(181, 173, 255, 0.9);
+            animation: twinkle 1.5s infinite alternate ease-in-out;
+        }
+
+        .sparkle-1 { top: 5px; left: 25px; animation-delay: 0s; }
+        .sparkle-2 { top: 20px; right: 10px; font-size: 10px; animation-delay: 0.4s; }
+        .sparkle-3 { bottom: 25px; left: 10px; font-size: 11px; animation-delay: 0.8s; }
+        .sparkle-4 { bottom: 10px; right: 20px; animation-delay: 1.2s; }
+
+        .sparkle-profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 4px 10px rgba(157, 150, 244, 0.25);
+            background-color: #FFFFFF;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes rotateSparkle {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
 
         @keyframes twinkle {
-            0% { opacity: 0.35; scale: 0.75; }
-            100% { opacity: 1; scale: 1.25; }
+            0% { opacity: 0.3; transform: scale(0.7); }
+            100% { opacity: 1; transform: scale(1.3); }
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-top: 16px;
+        }
+
+        .profile-name {
+            font-size: 19px;
+            font-weight: 800;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .profile-text {
+            font-size: 13.5px;
+            color: #555;
+            line-height: 1.55;
+            word-break: keep-all;
+            font-weight: 500;
         }
 
         /* 공지/안내 카드 */
@@ -114,23 +174,17 @@
         }
 
         .schedule-box {
-    width: 100%;
-    height: 150px;
-    margin-top: 10px;
-    border: 2.5px solid #9D96F4;
-    border-radius: 16px;
-    overflow: hidden;
-    position: relative;
-    background-color: #F5F3FE;
-}
-
-.schedule-bg-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
+            width: 100%;
+            border-left: 7px double #9D96F4;
+            border-right: 7px double #9D96F4;
+            padding: 12px 0;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 800;
+            color: #333;
+            line-height: 1.6;
+            background-color: #FFFFFF;
+        }
 
         .notice-subtext {
             text-align: center;
@@ -541,7 +595,10 @@
             .badge-set-row .sample-box { width: calc((100% - 16px) / 5); }
             .grid-six { grid-template-columns: repeat(3, 1fr); gap: 4px; }
             .grid-four { grid-template-columns: 1fr; }
-            .schedule-box { height: 110px; }
+            .profile-card { flex-direction: column; text-align: center; padding-top: 0; }
+            .sparkle-profile-wrapper { margin-top: -50px; }
+            .profile-info { padding-top: 0; }
+            .profile-name { justify-content: center; }
             .outer-frame { padding: 16px 10px; border-radius: 20px; }
             .grid-wide { grid-template-columns: 1fr; gap: 8px; }
             .tab-btn { padding: 8px 12px; font-size: 13px; }
@@ -551,13 +608,28 @@
 </head>
 <body onclick="clearHighlights(event)">
 
+    <div class="profile-card">
+        <div class="sparkle-profile-wrapper">
+            <div class="sparkle-ring">
+                <span class="sparkle-item sparkle-1">✦</span>
+                <span class="sparkle-item sparkle-2">✧</span>
+                <span class="sparkle-item sparkle-3">✦</span>
+                <span class="sparkle-item sparkle-4">✧</span>
+            </div>
+            <img src="./me.png" alt="프로필" class="sparkle-profile-img" onerror="this.onerror=null; this.src='./me.PNG';">
+        </div>
+        <div class="profile-info">
+            <div class="profile-name">잇퍼플✦eatpurple</div>
+            <div class="profile-text">
+                안녕하세요! 귀여운 감성을 담아내는 작가, 잇퍼플입니다.<br>
+                원하시는 느낌으로 최선을 다해 작업해 드립니다.
+            </div>
+        </div>
+    </div>
+
     <div class="schedule-box">
-    <img src="./me.png" alt="상단 배너" class="schedule-bg-img" onerror="this.onerror=null; this.src='./me.PNG';">
-    <span class="sparkle-item sparkle-1 banner-sparkle-1">✦</span>
-    <span class="sparkle-item sparkle-2 banner-sparkle-2">✧</span>
-    <span class="sparkle-item sparkle-3 banner-sparkle-3">✦</span>
-    <span class="sparkle-item sparkle-4 banner-sparkle-4">✧</span>
-</div>
+        11월 초 주문 마감되었습니다! (빠른마감 제외)   11월 ~후반 주문 접수 진행 중입니다!
+    </div>
 
     <div class="notice-card">
         <div class="notice-badge">✦ 공지사항 ✦</div>
@@ -581,7 +653,7 @@
             <div class="form-item"><span class="form-num">1.</span><span class="form-input-placeholder">방송플랫폼 / 닉네임(활동명) / 채널링크 :</span></div>
             <div class="form-item"><span class="form-num">2.</span><span class="form-input-placeholder">신청타입 및 개수 :</span></div>
             <div class="form-item"><span class="form-num">3.</span><span class="form-input-placeholder">캐릭터 사진 (얼굴 사진+전신 스타일) 사진 :</span></div>
-            <div class="form-item"><span class="form-num">4.</span><span class="form-input-placeholder">참고 이미지 및 요청사항 :<br>원하시는 포즈나 배경, 구도는 간단한 스케치 같이 첨부해주시면 견적 측정이 빠릅니다!</span></div>
+            <div class="form-item"><span class="form-num">4.</span><span class="form-input-placeholder">참고 이미지 및 요청사항 :</span><br>원하시는 포즈나 배경, 구도는 간단한 스케치 같이 첨부해주시면 견적 측정이 빠릅니다!</div>
         </div>
     </div>
 
