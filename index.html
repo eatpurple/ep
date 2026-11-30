@@ -60,33 +60,36 @@
 
         .sparkle-ring {
             position: absolute;
-            inset: -16px;
+            inset: 0;
             pointer-events: none;
-            animation: rotateSparkle 10s linear infinite;
             z-index: 10;
         }
 
         .sparkle-item {
             position: absolute;
+            top: 0;
+            left: 0;
             color: #B5ADFF;
             font-size: 14px;
             text-shadow: 0 0 6px rgba(181, 173, 255, 0.9);
-            animation: twinkle 1.5s infinite alternate ease-in-out;
+            offset-path: inset(6px round 16px);
+            offset-rotate: 0deg;
+            animation: rectOrbit 8s linear infinite, twinkle 1.5s infinite alternate ease-in-out;
         }
 
-        .sparkle-1 { top: 4px; left: 12%; animation-delay: 0s; }
-        .sparkle-2 { top: 14px; right: 12%; font-size: 10px; animation-delay: 0.4s; }
-        .sparkle-3 { bottom: 14px; left: 10%; font-size: 11px; animation-delay: 0.8s; }
-        .sparkle-4 { bottom: 4px; right: 14%; animation-delay: 1.2s; }
+        .sparkle-1 { animation-delay: 0s, 0s; }
+        .sparkle-2 { font-size: 10px; animation-delay: -2s, 0.4s; }
+        .sparkle-3 { font-size: 11px; animation-delay: -4s, 0.8s; }
+        .sparkle-4 { animation-delay: -6s, 1.2s; }
 
-        @keyframes rotateSparkle {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
+        @keyframes rectOrbit {
+            0% { offset-distance: 0%; }
+            100% { offset-distance: 100%; }
         }
 
         @keyframes twinkle {
-            0% { opacity: 0.3; transform: scale(0.7); }
-            100% { opacity: 1; transform: scale(1.3); }
+            0% { opacity: 0.35; scale: 0.75; }
+            100% { opacity: 1; scale: 1.25; }
         }
 
         .profile-info {
@@ -596,13 +599,13 @@
 <body onclick="clearHighlights(event)">
 
     <div class="profile-wrapper">
-        <div class="sparkle-ring">
-            <span class="sparkle-item sparkle-1">✦</span>
-            <span class="sparkle-item sparkle-2">✧</span>
-            <span class="sparkle-item sparkle-3">✦</span>
-            <span class="sparkle-item sparkle-4">✧</span>
-        </div>
         <div class="profile-card" id="profileCard">
+            <div class="sparkle-ring">
+                <span class="sparkle-item sparkle-1">✦</span>
+                <span class="sparkle-item sparkle-2">✧</span>
+                <span class="sparkle-item sparkle-3">✦</span>
+                <span class="sparkle-item sparkle-4">✧</span>
+            </div>
             <div class="profile-info">
                 <div class="profile-name">잇퍼플✦eatpurple</div>
                 <div class="profile-text">
