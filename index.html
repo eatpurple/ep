@@ -114,21 +114,23 @@
         }
 
         .schedule-box {
-            width: 100%;
-            height: 150px;
-            border-left: 7px double #9D96F4;
-            border-right: 7px double #9D96F4;
-            overflow: hidden;
-            position: relative;
-            background-color: #FFFFFF;
-        }
+    width: 100%;
+    height: 150px;
+    margin-top: 10px;
+    border: 2.5px solid #9D96F4;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    background-color: #F5F3FE;
+}
 
-        .schedule-bg-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
+.schedule-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
 
         .notice-subtext {
             text-align: center;
@@ -550,12 +552,12 @@
 <body onclick="clearHighlights(event)">
 
     <div class="schedule-box">
-        <img src="./me.png" alt="상단 배너" class="schedule-bg-img" onerror="this.onerror=null; this.src='./me.PNG';">
-        <span class="sparkle-item sparkle-1 banner-sparkle-1">✦</span>
-        <span class="sparkle-item sparkle-2 banner-sparkle-2">✧</span>
-        <span class="sparkle-item sparkle-3 banner-sparkle-3">✦</span>
-        <span class="sparkle-item sparkle-4 banner-sparkle-4">✧</span>
-    </div>
+    <img src="./me.png" alt="상단 배너" class="schedule-bg-img" onerror="this.onerror=null; this.src='./me.PNG';">
+    <span class="sparkle-item sparkle-1 banner-sparkle-1">✦</span>
+    <span class="sparkle-item sparkle-2 banner-sparkle-2">✧</span>
+    <span class="sparkle-item sparkle-3 banner-sparkle-3">✦</span>
+    <span class="sparkle-item sparkle-4 banner-sparkle-4">✧</span>
+</div>
 
     <div class="notice-card">
         <div class="notice-badge">✦ 공지사항 ✦</div>
@@ -579,7 +581,7 @@
             <div class="form-item"><span class="form-num">1.</span><span class="form-input-placeholder">방송플랫폼 / 닉네임(활동명) / 채널링크 :</span></div>
             <div class="form-item"><span class="form-num">2.</span><span class="form-input-placeholder">신청타입 및 개수 :</span></div>
             <div class="form-item"><span class="form-num">3.</span><span class="form-input-placeholder">캐릭터 사진 (얼굴 사진+전신 스타일) 사진 :</span></div>
-            <div class="form-item"><span class="form-num">4.</span><span class="form-input-placeholder">참고 이미지 및 요청사항 :</span><br>원하시는 포즈나 배경, 구도는 간단한 스케치 같이 첨부해주시면 견적 측정이 빠릅니다!</div>
+            <div class="form-item"><span class="form-num">4.</span><span class="form-input-placeholder">참고 이미지 및 요청사항 :<br>원하시는 포즈나 배경, 구도는 간단한 스케치 같이 첨부해주시면 견적 측정이 빠릅니다!</span></div>
         </div>
     </div>
 
