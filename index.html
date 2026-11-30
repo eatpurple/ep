@@ -34,34 +34,33 @@
         }
 
         /* 프로필 섹션 */
-        .profile-card {
+        .profile-wrapper {
             width: 100%;
-            background-color: #F5F3FE;
-            border: 2.5px solid #9D96F4;
-            border-radius: 20px;
-            padding: 0 24px 22px 24px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
             position: relative;
             margin-top: 20px;
         }
 
-        .sparkle-profile-wrapper {
+        .profile-card {
+            width: 100%;
+            background-color: #F5F3FE;
+            background-image: var(--profile-bg, url('./me.png'));
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border: 2.5px solid #9D96F4;
+            border-radius: 20px;
+            padding: 22px 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
             position: relative;
-            width: 100px;
-            height: 100px;
-            margin-top: -50px;
-            flex-shrink: 0;
-            z-index: 5;
+            overflow: hidden;
+            z-index: 2;
         }
 
         .sparkle-ring {
             position: absolute;
-            top: -15px;
-            left: -15px;
-            width: 130px;
-            height: 130px;
+            inset: -16px;
             pointer-events: none;
             animation: rotateSparkle 10s linear infinite;
             z-index: 10;
@@ -75,22 +74,10 @@
             animation: twinkle 1.5s infinite alternate ease-in-out;
         }
 
-        .sparkle-1 { top: 5px; left: 25px; animation-delay: 0s; }
-        .sparkle-2 { top: 20px; right: 10px; font-size: 10px; animation-delay: 0.4s; }
-        .sparkle-3 { bottom: 25px; left: 10px; font-size: 11px; animation-delay: 0.8s; }
-        .sparkle-4 { bottom: 10px; right: 20px; animation-delay: 1.2s; }
-
-        .sparkle-profile-img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #FFFFFF;
-            box-shadow: 0 4px 10px rgba(157, 150, 244, 0.25);
-            background-color: #FFFFFF;
-            position: relative;
-            z-index: 1;
-        }
+        .sparkle-1 { top: 4px; left: 12%; animation-delay: 0s; }
+        .sparkle-2 { top: 14px; right: 12%; font-size: 10px; animation-delay: 0.4s; }
+        .sparkle-3 { bottom: 14px; left: 10%; font-size: 11px; animation-delay: 0.8s; }
+        .sparkle-4 { bottom: 4px; right: 14%; animation-delay: 1.2s; }
 
         @keyframes rotateSparkle {
             from { transform: rotate(0deg); }
@@ -106,7 +93,8 @@
             display: flex;
             flex-direction: column;
             gap: 6px;
-            padding-top: 16px;
+            position: relative;
+            z-index: 3;
         }
 
         .profile-name {
@@ -595,8 +583,7 @@
             .badge-set-row .sample-box { width: calc((100% - 16px) / 5); }
             .grid-six { grid-template-columns: repeat(3, 1fr); gap: 4px; }
             .grid-four { grid-template-columns: 1fr; }
-            .profile-card { flex-direction: column; text-align: center; padding-top: 0; }
-            .sparkle-profile-wrapper { margin-top: -50px; }
+            .profile-card { flex-direction: column; text-align: center; }
             .profile-info { padding-top: 0; }
             .profile-name { justify-content: center; }
             .outer-frame { padding: 16px 10px; border-radius: 20px; }
@@ -608,21 +595,20 @@
 </head>
 <body onclick="clearHighlights(event)">
 
-    <div class="profile-card">
-        <div class="sparkle-profile-wrapper">
-            <div class="sparkle-ring">
-                <span class="sparkle-item sparkle-1">✦</span>
-                <span class="sparkle-item sparkle-2">✧</span>
-                <span class="sparkle-item sparkle-3">✦</span>
-                <span class="sparkle-item sparkle-4">✧</span>
-            </div>
-            <img src="./me.png" alt="프로필" class="sparkle-profile-img" onerror="this.onerror=null; this.src='./me.PNG';">
+    <div class="profile-wrapper">
+        <div class="sparkle-ring">
+            <span class="sparkle-item sparkle-1">✦</span>
+            <span class="sparkle-item sparkle-2">✧</span>
+            <span class="sparkle-item sparkle-3">✦</span>
+            <span class="sparkle-item sparkle-4">✧</span>
         </div>
-        <div class="profile-info">
-            <div class="profile-name">잇퍼플✦eatpurple</div>
-            <div class="profile-text">
-                안녕하세요! 귀여운 감성을 담아내는 작가, 잇퍼플입니다.<br>
-                원하시는 느낌으로 최선을 다해 작업해 드립니다.
+        <div class="profile-card" id="profileCard">
+            <div class="profile-info">
+                <div class="profile-name">잇퍼플✦eatpurple</div>
+                <div class="profile-text">
+                    안녕하세요! 귀여운 감성을 담아내는 작가, 잇퍼플입니다.<br>
+                    원하시는 느낌으로 최선을 다해 작업해 드립니다.
+                </div>
             </div>
         </div>
     </div>
@@ -854,6 +840,19 @@
 <script>
 document.addEventListener('contextmenu', function(e) { e.preventDefault(); }, false);
 document.addEventListener('dragstart', function(e) { e.preventDefault(); }, false);
+
+(function initProfileBackground() {
+    const card = document.getElementById('profileCard');
+    if (!card) return;
+    const probe = new Image();
+    probe.onload = function() {
+        card.style.setProperty('--profile-bg', "url('./me.png')");
+    };
+    probe.onerror = function() {
+        card.style.setProperty('--profile-bg', "url('./me.PNG')");
+    };
+    probe.src = './me.png';
+})();
 
 const config = {
     defaultShowCount: 10,
