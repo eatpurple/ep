@@ -33,97 +33,37 @@
             position: relative;
         }
 
-        /* 프로필 섹션 */
-        .profile-card {
-            width: 100%;
-            background-color: #F5F3FE;
-            border: 2.5px solid #9D96F4;
-            border-radius: 20px;
-            padding: 0 24px 22px 24px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            position: relative;
-            margin-top: 20px;
-        }
-
-        .sparkle-profile-wrapper {
-            position: relative;
-            width: 100px;
-            height: 100px;
-            margin-top: -50px;
-            flex-shrink: 0;
+        .sparkle-item {
+            position: absolute;
+            color: #FFFFFF;
+            font-size: 15px;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 0 12px rgba(157, 150, 244, 0.9);
+            animation: twinkle 1.5s infinite alternate ease-in-out;
+            pointer-events: none;
             z-index: 5;
         }
 
-        .sparkle-ring {
-            position: absolute;
-            top: -15px;
-            left: -15px;
-            width: 130px;
-            height: 130px;
-            pointer-events: none;
-            animation: rotateSparkle 10s linear infinite;
-            z-index: 10;
+        .sparkle-1 { animation-delay: 0s; }
+        .sparkle-2 { font-size: 11px; animation-delay: 0.4s; }
+        .sparkle-3 { font-size: 12px; animation-delay: 0.8s; }
+        .sparkle-4 { font-size: 14px; animation-delay: 1.2s; }
+
+        @keyframes orbitOval {
+            0%   { left: 50%; top: 14%; transform: translate(-50%, -50%); }
+            25%  { left: 92%; top: 50%; transform: translate(-50%, -50%); }
+            50%  { left: 50%; top: 86%; transform: translate(-50%, -50%); }
+            75%  { left: 8%;  top: 50%; transform: translate(-50%, -50%); }
+            100% { left: 50%; top: 14%; transform: translate(-50%, -50%); }
         }
 
-        .sparkle-item {
-            position: absolute;
-            color: #B5ADFF;
-            font-size: 14px;
-            text-shadow: 0 0 6px rgba(181, 173, 255, 0.9);
-            animation: twinkle 1.5s infinite alternate ease-in-out;
-        }
-
-        .sparkle-1 { top: 5px; left: 25px; animation-delay: 0s; }
-        .sparkle-2 { top: 20px; right: 10px; font-size: 10px; animation-delay: 0.4s; }
-        .sparkle-3 { bottom: 25px; left: 10px; font-size: 11px; animation-delay: 0.8s; }
-        .sparkle-4 { bottom: 10px; right: 20px; animation-delay: 1.2s; }
-
-        .sparkle-profile-img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #FFFFFF;
-            box-shadow: 0 4px 10px rgba(157, 150, 244, 0.25);
-            background-color: #FFFFFF;
-            position: relative;
-            z-index: 1;
-        }
-
-        @keyframes rotateSparkle {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
+        .banner-sparkle-1 { animation: orbitOval 8s linear infinite, twinkle 1.5s infinite alternate ease-in-out; }
+        .banner-sparkle-2 { animation: orbitOval 8s linear -2s infinite, twinkle 1.5s infinite alternate ease-in-out; }
+        .banner-sparkle-3 { animation: orbitOval 8s linear -4s infinite, twinkle 1.5s infinite alternate ease-in-out; }
+        .banner-sparkle-4 { animation: orbitOval 8s linear -6s infinite, twinkle 1.5s infinite alternate ease-in-out; }
 
         @keyframes twinkle {
-            0% { opacity: 0.3; transform: scale(0.7); }
-            100% { opacity: 1; transform: scale(1.3); }
-        }
-
-        .profile-info {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            padding-top: 16px;
-        }
-
-        .profile-name {
-            font-size: 19px;
-            font-weight: 800;
-            color: #333;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .profile-text {
-            font-size: 13.5px;
-            color: #555;
-            line-height: 1.55;
-            word-break: keep-all;
-            font-weight: 500;
+            0% { opacity: 0.35; scale: 0.75; }
+            100% { opacity: 1; scale: 1.25; }
         }
 
         /* 공지/안내 카드 */
@@ -175,15 +115,19 @@
 
         .schedule-box {
             width: 100%;
+            height: 150px;
             border-left: 7px double #9D96F4;
             border-right: 7px double #9D96F4;
-            padding: 12px 0;
-            text-align: center;
-            font-size: 16px;
-            font-weight: 800;
-            color: #333;
-            line-height: 1.6;
+            overflow: hidden;
+            position: relative;
             background-color: #FFFFFF;
+        }
+
+        .schedule-bg-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         .notice-subtext {
@@ -595,10 +539,7 @@
             .badge-set-row .sample-box { width: calc((100% - 16px) / 5); }
             .grid-six { grid-template-columns: repeat(3, 1fr); gap: 4px; }
             .grid-four { grid-template-columns: 1fr; }
-            .profile-card { flex-direction: column; text-align: center; padding-top: 0; }
-            .sparkle-profile-wrapper { margin-top: -50px; }
-            .profile-info { padding-top: 0; }
-            .profile-name { justify-content: center; }
+            .schedule-box { height: 110px; }
             .outer-frame { padding: 16px 10px; border-radius: 20px; }
             .grid-wide { grid-template-columns: 1fr; gap: 8px; }
             .tab-btn { padding: 8px 12px; font-size: 13px; }
@@ -608,27 +549,12 @@
 </head>
 <body onclick="clearHighlights(event)">
 
-    <div class="profile-card">
-        <div class="sparkle-profile-wrapper">
-            <div class="sparkle-ring">
-                <span class="sparkle-item sparkle-1">✦</span>
-                <span class="sparkle-item sparkle-2">✧</span>
-                <span class="sparkle-item sparkle-3">✦</span>
-                <span class="sparkle-item sparkle-4">✧</span>
-            </div>
-            <img src="./me.png" alt="프로필" class="sparkle-profile-img" onerror="this.onerror=null; this.src='./me.PNG';">
-        </div>
-        <div class="profile-info">
-            <div class="profile-name">잇퍼플✦eatpurple</div>
-            <div class="profile-text">
-                안녕하세요! 귀여운 감성을 담아내는 작가, 잇퍼플입니다.<br>
-                원하시는 느낌으로 최선을 다해 작업해 드립니다.
-            </div>
-        </div>
-    </div>
-
     <div class="schedule-box">
-        11월 초 주문 마감되었습니다! (빠른마감 제외)   11월 ~후반 주문 접수 진행 중입니다!
+        <img src="./me.png" alt="상단 배너" class="schedule-bg-img" onerror="this.onerror=null; this.src='./me.PNG';">
+        <span class="sparkle-item sparkle-1 banner-sparkle-1">✦</span>
+        <span class="sparkle-item sparkle-2 banner-sparkle-2">✧</span>
+        <span class="sparkle-item sparkle-3 banner-sparkle-3">✦</span>
+        <span class="sparkle-item sparkle-4 banner-sparkle-4">✧</span>
     </div>
 
     <div class="notice-card">
@@ -891,11 +817,11 @@ const config = {
         { mainId: 'grid-screen-b-main', moreId: 'more-screen-b', btnId: 'btn-screen-b', path: 'img/screen_b', count: 4, ext: 'PNG' },
         { mainId: 'grid-topbanner-main', moreId: 'more-topbanner', btnId: 'btn-topbanner', path: 'img/topbanner', count: 5, ext: 'PNG' },
         { mainId: 'grid-topbanner-b-main', moreId: 'more-topbanner-b', btnId: 'btn-topbanner-b', path: 'img/topbanner_b', count: 5, ext: 'PNG' },
-        { mainId: 'grid-botbanner-main', moreId: 'more-botbanner', btnId: 'btn-botbanner', path: 'img/botbanner', count: 11, ext: 'PNG' },
+        { mainId: 'grid-botbanner-main', moreId: 'more-botbanner', btnId: 'btn-botbanner', path: 'img/botbanner', count: 11, showCount: 12, ext: 'PNG' },
 
         { mainId: 'grid-balloon-main', moreId: 'more-balloon', btnId: 'btn-balloon', path: 'img/balloon', count: 52, showCount: 12, ext: 'PNG' },
-        { mainId: 'grid-gifanim-main', moreId: 'more-gifanim', btnId: 'btn-gifanim', path: 'img/gifanim', count: 28, ext: 'GIF' },
-        { mainId: 'grid-ziptok-main', moreId: 'more-ziptok', btnId: 'btn-ziptok', path: 'img/ziptok', count: 12, ext: 'GIF' },
+        { mainId: 'grid-gifanim-main', moreId: 'more-gifanim', btnId: 'btn-gifanim', path: 'img/gifanim', count: 28, showCount: 12, ext: 'GIF' },
+        { mainId: 'grid-ziptok-main', moreId: 'more-ziptok', btnId: 'btn-ziptok', path: 'img/ziptok', count: 12, showCount: 12, ext: 'GIF' },
         { mainId: 'grid-avatar-main', moreId: 'more-avatar', btnId: 'btn-avatar', path: 'img/avatar', count: 5, ext: 'GIF' },
         { mainId: 'grid-other-img-main', moreId: 'more-other-img', btnId: 'btn-other-img', path: 'img/other_img', count: 8, ext: 'PNG' },
         { mainId: 'grid-other-gif-main', moreId: 'more-other-gif', btnId: 'btn-other-gif', path: 'img/other_gif', count: 3, ext: 'GIF' }
