@@ -74,13 +74,16 @@
             text-shadow: 0 0 6px rgba(181, 173, 255, 0.9);
             offset-path: inset(6px round 16px);
             offset-rotate: 0deg;
-            animation: rectOrbit 8s linear infinite, twinkle 1.5s infinite alternate ease-in-out;
+            animation: rectOrbit 16s linear infinite, twinkle 1.5s infinite alternate ease-in-out;
         }
 
         .sparkle-1 { animation-delay: 0s, 0s; }
-        .sparkle-2 { font-size: 10px; animation-delay: -2s, 0.4s; }
-        .sparkle-3 { font-size: 11px; animation-delay: -4s, 0.8s; }
-        .sparkle-4 { animation-delay: -6s, 1.2s; }
+        .sparkle-2 { font-size: 10px; animation-delay: -2.285s, 0.4s; }
+        .sparkle-3 { font-size: 11px; animation-delay: -4.571s, 0.8s; }
+        .sparkle-4 { animation-delay: -6.857s, 1.2s; }
+        .sparkle-5 { font-size: 10px; animation-delay: -9.142s, 0.2s; }
+        .sparkle-6 { font-size: 12px; animation-delay: -11.428s, 0.6s; }
+        .sparkle-7 { font-size: 10px; animation-delay: -13.714s, 1s; }
 
         @keyframes rectOrbit {
             0% { offset-distance: 0%; }
@@ -599,13 +602,16 @@
 <body onclick="clearHighlights(event)">
 
     <div class="profile-wrapper">
+        <div class="sparkle-ring">
+            <span class="sparkle-item sparkle-1">✦</span>
+            <span class="sparkle-item sparkle-2">✧</span>
+            <span class="sparkle-item sparkle-3">✦</span>
+            <span class="sparkle-item sparkle-4">✧</span>
+            <span class="sparkle-item sparkle-5">✦</span>
+            <span class="sparkle-item sparkle-6">✧</span>
+            <span class="sparkle-item sparkle-7">✦</span>
+        </div>
         <div class="profile-card" id="profileCard">
-            <div class="sparkle-ring">
-                <span class="sparkle-item sparkle-1">✦</span>
-                <span class="sparkle-item sparkle-2">✧</span>
-                <span class="sparkle-item sparkle-3">✦</span>
-                <span class="sparkle-item sparkle-4">✧</span>
-            </div>
             <div class="profile-info">
                 <div class="profile-name">잇퍼플✦eatpurple</div>
                 <div class="profile-text">
