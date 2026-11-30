@@ -401,24 +401,53 @@
             object-fit: cover;
         }
 
-        /* 뱃지 전용 세트 컨테이너 (의뢰건별 아래로 줄바꿈 + 하단 점선 구분선) */
+        /* 뱃지 & 세트형(구독티콘 미니 등) 전용 세트 컨테이너: 세트별 줄바꿈 + 남는 칸 중앙 정렬 */
         .badge-set-wrapper {
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
+        .badge-set-wrapper.more-content {
+            display: none;
+            margin-top: 8px;
+        }
+        .badge-set-wrapper.more-content.show,
+        .badge-set-wrapper.more-content.show-flex {
+            display: flex;
+        }
         .badge-set-row {
-            display: grid;
-            grid-template-columns: repeat(10, 1fr);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 8px;
         }
         .badge-set-row .sample-box {
+            width: calc((100% - 72px) / 10);
             aspect-ratio: 1 / 1;
+            flex: 0 0 auto;
         }
         .badge-set-row .sample-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+        }
+
+        /* OGQ 및 상단배너 전용 (가로 1개씩 노출) */
+        .grid-ogq-single {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .grid-ogq-single .sample-box {
+            width: 100%;
+            height: auto;
+            padding: 8px;
+        }
+        .grid-ogq-single .sample-box img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
         }
 
         /* 시그니처 & 기타 (가로 6개) */
@@ -555,15 +584,17 @@
 
         @media (max-width: 900px) {
             .grid-responsive { grid-template-columns: repeat(8, 1fr); }
-            .badge-set-row { grid-template-columns: repeat(8, 1fr); }
+            .badge-set-row .sample-box { width: calc((100% - 56px) / 8); }
             .grid-six { grid-template-columns: repeat(5, 1fr); }
         }
 
         @media (max-width: 600px) {
             .grid-responsive { grid-template-columns: repeat(5, 1fr); gap: 4px; }
-            .badge-set-row { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+            .badge-set-wrapper { gap: 4px; }
+            .badge-set-row { gap: 4px; }
+            .badge-set-row .sample-box { width: calc((100% - 16px) / 5); }
             .grid-six { grid-template-columns: repeat(3, 1fr); gap: 4px; }
-            .grid-four { grid-template-columns: 1fr; } /* 모바일에서는 1개씩 세로로 꽉 차게 정렬 */
+            .grid-four { grid-template-columns: 1fr; }
             .profile-card { flex-direction: column; text-align: center; padding-top: 0; }
             .sparkle-profile-wrapper { margin-top: -50px; }
             .profile-info { padding-top: 0; }
@@ -662,25 +693,27 @@
                 </div>
             </div>
 
-            <div class="tab-panel">
-                <div class="header-group"><div class="price-text">개당 1.5</div></div>
-                <div class="grid-responsive" id="grid-subicon-main"></div>
-                <div class="grid-responsive more-content" id="more-subicon"></div>
-                <button class="btn-more" id="btn-subicon" onclick="toggleMore('more-subicon', this)">더보기 ↓</button>
-            </div>
-
+            <!-- 구독티콘 탭: 위쪽 미니(PNG) 세트 추가 + 기존 구독티콘 -->
             <div class="tab-panel">
                 <div class="header-group"><div class="price-text">미니 개당 2.5</div></div>
-                <div class="grid-responsive" id="grid-gificon-mini-main"></div>
-                <div class="grid-responsive more-content" id="more-gificon-mini"></div>
-                <button class="btn-more" id="btn-gificon-mini" onclick="toggleMore('more-gificon-mini', this)">더보기 ↓</button>
+                <div class="badge-set-wrapper" id="grid-subicon-mini-main"></div>
+                <div class="badge-set-wrapper more-content" id="more-subicon-mini"></div>
+                <button class="btn-more" id="btn-subicon-mini" onclick="toggleMore('more-subicon-mini', this, true)">더보기 ↓</button>
 
                 <div class="price-sub-section">
-                    <div class="header-group"><div class="price-text">개당 3.0</div></div>
-                    <div class="grid-responsive" id="grid-gificon-basic-main"></div>
-                    <div class="grid-responsive more-content" id="more-gificon-basic"></div>
-                    <button class="btn-more" id="btn-gificon-basic" onclick="toggleMore('more-gificon-basic', this)">더보기 ↓</button>
+                    <div class="header-group"><div class="price-text">개당 1.5</div></div>
+                    <div class="grid-responsive" id="grid-subicon-main"></div>
+                    <div class="grid-responsive more-content" id="more-subicon"></div>
+                    <button class="btn-more" id="btn-subicon" onclick="toggleMore('more-subicon', this)">더보기 ↓</button>
                 </div>
+            </div>
+
+            <!-- 움짤티콘 탭: 기존 미니 섹션 제거, 기본/복잡 유지 -->
+            <div class="tab-panel">
+                <div class="header-group"><div class="price-text">개당 3.0</div></div>
+                <div class="grid-responsive" id="grid-gificon-basic-main"></div>
+                <div class="grid-responsive more-content" id="more-gificon-basic"></div>
+                <button class="btn-more" id="btn-gificon-basic" onclick="toggleMore('more-gificon-basic', this)">더보기 ↓</button>
 
                 <div class="price-sub-section">
                     <div class="header-group"><div class="price-text">복잡 개당 4.0</div></div>
@@ -698,10 +731,11 @@
                 <button class="btn-more" id="btn-badge" onclick="toggleMore('more-badge', this, true)">더보기 ↓</button>
             </div>
 
+            <!-- OGQ 탭: 가로 1개씩 노출 -->
             <div class="tab-panel">
                 <div class="header-group"><div class="price-text">이모티콘 등록에 필요한 이모티콘24종 + 메인 이미지 + 탭 이미지<br>세트 40.0 ㅣ 움짤 80.0</div></div>
-                <div class="grid-responsive" id="grid-ogq-main"></div>
-                <div class="grid-responsive more-content" id="more-ogq"></div>
+                <div class="grid-ogq-single" id="grid-ogq-main"></div>
+                <div class="grid-ogq-single more-content" id="more-ogq"></div>
                 <button class="btn-more" id="btn-ogq" onclick="toggleMore('more-ogq', this)">더보기 ↓</button>
             </div>
         </div>
@@ -738,11 +772,19 @@
                 </div>
             </div>
 
+            <!-- 상단배너 / 채널아트 탭: A, B로 나누고 가로 1개씩 노출 -->
             <div class="tab-panel">
                 <div class="header-group"><div class="price-text">타입A<br>캐릭터 흉상+팬캐릭(인형 등)+글자+패턴 배경 : 6.5~@</div></div>
-                <div class="grid-wide" id="grid-topbanner-main"></div>
-                <div class="grid-wide more-content" id="more-topbanner"></div>
+                <div class="grid-ogq-single" id="grid-topbanner-main"></div>
+                <div class="grid-ogq-single more-content" id="more-topbanner"></div>
                 <button class="btn-more" id="btn-topbanner" onclick="toggleMore('more-topbanner', this)">더보기 ↓</button>
+
+                <div class="price-sub-section">
+                    <div class="header-group"><div class="price-text">타입B</div></div>
+                    <div class="grid-ogq-single" id="grid-topbanner-b-main"></div>
+                    <div class="grid-ogq-single more-content" id="more-topbanner-b"></div>
+                    <button class="btn-more" id="btn-topbanner-b" onclick="toggleMore('more-topbanner-b', this)">더보기 ↓</button>
+                </div>
             </div>
 
             <div class="tab-panel">
@@ -818,9 +860,18 @@ const config = {
     items: [
         { mainId: 'grid-texticon-main', moreId: 'more-texticon', btnId: 'btn-texticon', path: 'img/texticon', count: 20, ext: 'PNG' },
         { mainId: 'grid-texticon-gif-main', moreId: 'more-texticon-gif', btnId: 'btn-texticon-gif', path: 'img/texticon_gif', count: 10, ext: 'GIF' },
+
+        /* 구독티콘 위쪽 미니 세트 (PNG, 세트별 다음단락 + 가운데 정렬) */
+        {
+            mainId: 'grid-subicon-mini-main',
+            moreId: 'more-subicon-mini',
+            btnId: 'btn-subicon-mini',
+            path: 'img/subicon_mini',
+            badgeSets: [],
+            ext: 'PNG'
+        },
         { mainId: 'grid-subicon-main', moreId: 'more-subicon', btnId: 'btn-subicon', path: 'img/subicon', count: 184, ext: 'PNG' },
 
-        { mainId: 'grid-gificon-mini-main', moreId: 'more-gificon-mini', btnId: 'btn-gificon-mini', path: 'img/gifcon_mini', count: 0, ext: 'GIF' },
         { mainId: 'grid-gificon-basic-main', moreId: 'more-gificon-basic', btnId: 'btn-gificon-basic', path: 'img/gifcon_basic', count: 110, ext: 'GIF' },
         { mainId: 'grid-gificon-complex-main', moreId: 'more-gificon-complex', btnId: 'btn-gificon-complex', path: 'img/gifcon_complex', count: 33, ext: 'GIF' },
 
@@ -839,9 +890,10 @@ const config = {
         { mainId: 'grid-screen-gif-main', moreId: 'more-screen-gif', btnId: 'btn-screen-gif', path: 'img/screen_gif', count: 4, ext: 'GIF' },
         { mainId: 'grid-screen-b-main', moreId: 'more-screen-b', btnId: 'btn-screen-b', path: 'img/screen_b', count: 4, ext: 'PNG' },
         { mainId: 'grid-topbanner-main', moreId: 'more-topbanner', btnId: 'btn-topbanner', path: 'img/topbanner', count: 1, ext: 'PNG' },
+        { mainId: 'grid-topbanner-b-main', moreId: 'more-topbanner-b', btnId: 'btn-topbanner-b', path: 'img/topbanner_b', count: 0, ext: 'PNG' },
         { mainId: 'grid-botbanner-main', moreId: 'more-botbanner', btnId: 'btn-botbanner', path: 'img/botbanner', count: 4, ext: 'PNG' },
 
-        { mainId: 'grid-balloon-main', moreId: 'more-balloon', btnId: 'btn-balloon', path: 'img/balloon', count: 52, ext: 'PNG' },
+        { mainId: 'grid-balloon-main', moreId: 'more-balloon', btnId: 'btn-balloon', path: 'img/balloon', count: 52, showCount: 12, ext: 'PNG' },
         { mainId: 'grid-gifanim-main', moreId: 'more-gifanim', btnId: 'btn-gifanim', path: 'img/gifanim', count: 20, ext: 'GIF' },
         { mainId: 'grid-ziptok-main', moreId: 'more-ziptok', btnId: 'btn-ziptok', path: 'img/ziptok', count: 10, ext: 'GIF' },
         { mainId: 'grid-avatar-main', moreId: 'more-avatar', btnId: 'btn-avatar', path: 'img/avatar', count: 5, ext: 'GIF' },
@@ -916,8 +968,9 @@ function loadImagesDirect() {
             }
         } 
         else {
+            const limitCount = item.showCount || config.defaultShowCount;
             for (let i = 1; i <= item.count; i++) {
-                const targetContainer = (i <= config.defaultShowCount) ? mainContainer : moreContainer;
+                const targetContainer = (i <= limitCount) ? mainContainer : moreContainer;
                 if (!targetContainer) continue;
 
                 const box = createSampleBox(item, i);
@@ -925,7 +978,7 @@ function loadImagesDirect() {
             }
 
             if (btnMore) {
-                btnMore.style.display = (item.count > config.defaultShowCount) ? 'block' : 'none';
+                btnMore.style.display = (item.count > limitCount) ? 'block' : 'none';
             }
         }
     });
