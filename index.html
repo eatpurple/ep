@@ -265,12 +265,12 @@
             padding: 25px 20px;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 16px;
         }
 
         .frame-header {
             text-align: center;
-            margin-bottom: 5px;
+            margin-bottom: 2px;
         }
 
         .frame-title-badge {
@@ -283,42 +283,45 @@
             border-radius: 24px;
         }
 
-        .tab-container {
+        .tab-stack {
             display: flex;
-            gap: 4px;
-            padding-left: 10px;
-            margin-bottom: -2px;
-            overflow-x: auto;
-            white-space: nowrap;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .tab-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
         }
 
         .tab-btn {
             background-color: #DCD8FC;
             color: #5247D6;
-            padding: 10px 18px;
-            border-top-left-radius: 12px;
-            border-top-right-radius: 12px;
-            border: 1px solid #CECAFA;
-            border-bottom: none;
-            font-size: 14px;
+            padding: 9px 15px;
+            border-radius: 12px;
+            border: 1.5px solid #C8C2FC;
+            font-size: 13.5px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background-color: #D0CBFB;
         }
 
         .tab-btn.active {
-            background-color: #FFFFFF;
-            color: #4A4A4A;
-            font-size: 15px;
-            border-color: transparent;
-            position: relative;
-            z-index: 2;
+            background-color: #9D96F4;
+            color: #FFFFFF;
+            border-color: #9D96F4;
         }
 
         .tab-content-wrapper {
             background-color: #FFFFFF;
             border-radius: 18px;
-            border-top-left-radius: 0px;
             padding: 24px 18px;
             position: relative;
             z-index: 1;
@@ -515,7 +518,7 @@
             .profile-name { justify-content: center; }
             .outer-frame { padding: 16px 10px; border-radius: 20px; }
             .grid-wide { grid-template-columns: 1fr; gap: 8px; }
-            .tab-btn { padding: 8px 12px; font-size: 13px; }
+            .tab-btn { padding: 7px 11px; font-size: 12.5px; }
             .process-flow { grid-template-columns: repeat(2, 1fr); gap: 8px; }
         }
     </style>
@@ -576,126 +579,136 @@
     </div>
 
     <div class="outer-frame">
-        <div class="frame-header"><div class="frame-title-badge">이모티콘</div></div>
+        <div class="frame-header"><div class="frame-title-badge">타입 & 샘플 안내</div></div>
 
-        <div class="tab-container" id="tab-group-1">
-            <button class="tab-btn active" onclick="switchTab('tab-group-1', 'content-group-1', 0); sendHeight();">글자티콘</button>
-            <button class="tab-btn" onclick="switchTab('tab-group-1', 'content-group-1', 1); sendHeight();">구독티콘</button>
-            <button class="tab-btn" onclick="switchTab('tab-group-1', 'content-group-1', 2); sendHeight();">움짤티콘</button>
-            <button class="tab-btn" onclick="switchTab('tab-group-1', 'content-group-1', 3); sendHeight();">뱃지</button>
-            <button class="tab-btn" onclick="switchTab('tab-group-1', 'content-group-1', 4); sendHeight();">OGQ</button>
+        <div class="tab-stack" id="all-tabs">
+            <div class="tab-row">
+                <button class="tab-btn active" onclick="switchAllTab(0)">글자티콘</button>
+                <button class="tab-btn" onclick="switchAllTab(1)">구독티콘</button>
+                <button class="tab-btn" onclick="switchAllTab(2)">움짤티콘</button>
+                <button class="tab-btn" onclick="switchAllTab(3)">뱃지</button>
+                <button class="tab-btn" onclick="switchAllTab(4)">OGQ</button>
+                <button class="tab-btn" onclick="switchAllTab(5)">방송화면/대기화면</button>
+                <button class="tab-btn" onclick="switchAllTab(6)">상단배너/채널아트</button>
+            </div>
+            <div class="tab-row">
+                <button class="tab-btn" onclick="switchAllTab(7)">하단배너</button>
+                <button class="tab-btn" onclick="switchAllTab(8)">시그니처풍선</button>
+                <button class="tab-btn" onclick="switchAllTab(9)">후원움짤</button>
+                <button class="tab-btn" onclick="switchAllTab(10)">짚톡</button>
+                <button class="tab-btn" onclick="switchAllTab(11)">채팅 아바타</button>
+                <button class="tab-btn" onclick="switchAllTab(12)">그 외</button>
+            </div>
         </div>
 
-        <div class="tab-content-wrapper" id="content-group-1">
+        <div class="tab-content-wrapper" id="all-panels">
+            <!-- 0: 글자티콘 -->
             <div class="tab-panel active">
                 <div class="header-group"><div class="price-text">개당 0.7</div></div>
                 <div class="grid-responsive" id="grid-texticon-main"></div>
+
                 <div class="price-sub-section">
                     <div class="header-group"><div class="price-text">움짤 개당 2.0<br><span style="font-size: 12px; color: #777;">(포인트 일러스트가 같이 들어갈 시 +@)</span></div></div>
                     <div class="grid-responsive" id="grid-texticon-gif-main"></div>
                 </div>
             </div>
 
+            <!-- 1: 구독티콘 -->
             <div class="tab-panel">
                 <div class="header-group"><div class="price-text">얼굴확대 세트 > 3.0 ㅣ 빔 세트 > 2.5</div></div>
                 <div class="badge-set-wrapper" id="grid-subicon-mini-main"></div>
+
                 <div class="price-sub-section">
                     <div class="header-group"><div class="price-text">개당 1.5</div></div>
                     <div class="grid-responsive" id="grid-subicon-main"></div>
                 </div>
             </div>
 
+            <!-- 2: 움짤티콘 -->
             <div class="tab-panel">
                 <div class="header-group"><div class="price-text">개당 3.0</div></div>
                 <div class="grid-responsive" id="grid-gificon-basic-main"></div>
+
                 <div class="price-sub-section">
                     <div class="header-group"><div class="price-text">복잡 개당 4.0</div></div>
                     <div class="grid-responsive" id="grid-gificon-complex-main"></div>
                 </div>
             </div>
 
+            <!-- 3: 뱃지 -->
             <div class="tab-panel">
                 <div class="header-group"><div class="price-text">개당 1.5 ㅣ 소품변경 1.0 ㅣ 색상변경 0.5</div></div>
                 <div class="badge-set-wrapper" id="grid-badge-main"></div>
             </div>
 
+            <!-- 4: OGQ -->
             <div class="tab-panel">
                 <div class="header-group"><div class="price-text">이모티콘 등록에 필요한 이모티콘24종 + 메인 이미지 + 탭 이미지<br>세트 40.0 ㅣ 움짤 80.0</div></div>
                 <div class="grid-ogq-single" id="grid-ogq-main"></div>
             </div>
-        </div>
-    </div>
 
-    <div class="outer-frame">
-        <div class="frame-header"><div class="frame-title-badge">방송화면 & 배너</div></div>
-
-        <div class="tab-container" id="tab-group-2">
-            <button class="tab-btn active" onclick="switchTab('tab-group-2', 'content-group-2', 0); sendHeight();">방송화면 / 대기화면</button>
-            <button class="tab-btn" onclick="switchTab('tab-group-2', 'content-group-2', 1); sendHeight();">상단배너 / 채널아트</button>
-            <button class="tab-btn" onclick="switchTab('tab-group-2', 'content-group-2', 2); sendHeight();">하단배너</button>
-        </div>
-
-        <div class="tab-content-wrapper" id="content-group-2">
-            <div class="tab-panel active">
+            <!-- 5: 방송화면 / 대기화면 -->
+            <div class="tab-panel">
                 <div class="header-group"><div class="price-text">타입A<br><span style="font-size: 12px; color: #777;">캐릭터+배경 : 7.0~10.0</span></div></div>
                 <div class="grid-wide" id="grid-screen-main"></div>
+
                 <div class="price-sub-section">
                     <div class="header-group"><div class="price-text">움직임 효과 기본 추가금 2만원부터 시작 ~ @ ⬇</div></div>
                     <div class="grid-wide" id="grid-screen-gif-main"></div>
                 </div>
+
                 <div class="price-sub-section">
                     <div class="header-group"><div class="price-text">타입B<br><span style="font-size: 12px; color: #777;">앞 테이블+채팅창+배경10.0 ~ @</span></div></div>
                     <div class="grid-wide" id="grid-screen-b-main"></div>
                 </div>
             </div>
 
+            <!-- 6: 상단배너 / 채널아트 -->
             <div class="tab-panel">
                 <div class="header-group"><div class="price-text">타입A<br><span style="font-size: 12px; color: #777;">캐릭터 흉상+팬캐릭(인형 등)+글자+패턴 배경 : 6.5~@</span></div></div>
                 <div class="grid-ogq-single" id="grid-topbanner-main"></div>
+
                 <div class="price-sub-section">
                     <div class="header-group"><div class="price-text">타입B<br><span style="font-size: 12px; color: #777;">캐릭터들+자연물 or 건물 배경 : 7.0~10.0</span></div></div>
                     <div class="grid-ogq-single" id="grid-topbanner-b-main"></div>
                 </div>
             </div>
 
+            <!-- 7: 하단배너 -->
             <div class="tab-panel">
                 <div class="header-group"><div class="price-text">글자 개당 1.0 ㅣ 그림 개당 5.5<br><span style="font-size: 12px; color: #777;">같은 그림에 글자 변경 개당 0.5</span></div></div>
                 <div class="grid-six" id="grid-botbanner-main"></div>
             </div>
-        </div>
-    </div>
 
-    <div class="outer-frame">
-        <div class="frame-header"><div class="frame-title-badge">시그니처 & 기타</div></div>
-
-        <div class="tab-container" id="tab-group-3">
-            <button class="tab-btn active" onclick="switchTab('tab-group-3', 'content-group-3', 0); sendHeight();">시그니처풍선</button>
-            <button class="tab-btn" onclick="switchTab('tab-group-3', 'content-group-3', 1); sendHeight();">후원움짤</button>
-            <button class="tab-btn" onclick="switchTab('tab-group-3', 'content-group-3', 2); sendHeight();">짚톡</button>
-            <button class="tab-btn" onclick="switchTab('tab-group-3', 'content-group-3', 3); sendHeight();">채팅 아바타</button>
-            <button class="tab-btn" onclick="switchTab('tab-group-3', 'content-group-3', 4); sendHeight();">그 외</button>
-        </div>
-
-        <div class="tab-content-wrapper" id="content-group-3">
-            <div class="tab-panel active">
+            <!-- 8: 시그니처풍선 -->
+            <div class="tab-panel">
                 <div class="header-group"><div class="price-text">개당 4.0</div></div>
                 <div class="grid-six" id="grid-balloon-main"></div>
             </div>
+
+            <!-- 9: 후원움짤 -->
             <div class="tab-panel">
                 <div class="header-group"><div class="price-text">개당 5.0~@</div></div>
                 <div class="grid-six" id="grid-gifanim-main"></div>
             </div>
+
+            <!-- 10: 짚톡 -->
             <div class="tab-panel">
                 <div class="header-group"><div class="price-text">개당 4.0</div></div>
                 <div class="grid-six" id="grid-ziptok-main"></div>
             </div>
+
+            <!-- 11: 채팅 아바타 -->
             <div class="tab-panel">
                 <div class="header-group"><div class="price-text">ㅣ 잼쿠봇 세트(4개) ㅣ​<br>A형 8.0 / B형 12.0<br><br>ㅣ 위플챗 세트(5개) ㅣ​<br>A형 10.5 / B형 15.5</div></div>
                 <div class="grid-single" id="grid-avatar-main"></div>
             </div>
+
+            <!-- 12: 그 외 -->
             <div class="tab-panel">
                 <div class="header-group"><div class="price-text">그 외</div></div>
                 <div class="grid-four" id="grid-other-img-main"></div>
+
                 <div class="price-sub-section">
                     <div class="header-group"><div class="price-text">그 외 (움짤)</div></div>
                     <div class="grid-four" id="grid-other-gif-main"></div>
@@ -808,7 +821,6 @@ document.addEventListener('dragstart', function(e) { e.preventDefault(); }, fals
 })();
 
 const config = {
-    defaultShowCount: 10,
     items: [
         { mainId: 'grid-texticon-main', path: 'img/texticon', count: 20, ext: 'PNG' },
         { mainId: 'grid-texticon-gif-main', path: 'img/texticon_gif', count: 10, ext: 'GIF' },
@@ -823,10 +835,10 @@ const config = {
         { mainId: 'grid-screen-b-main', path: 'img/screen_b', count: 4, ext: 'PNG' },
         { mainId: 'grid-topbanner-main', path: 'img/topbanner', count: 5, ext: 'PNG' },
         { mainId: 'grid-topbanner-b-main', path: 'img/topbanner_b', count: 5, ext: 'PNG' },
-        { mainId: 'grid-botbanner-main', path: 'img/botbanner', count: 11, showCount: 12, ext: 'PNG' },
-        { mainId: 'grid-balloon-main', path: 'img/balloon', count: 52, showCount: 12, ext: 'PNG' },
-        { mainId: 'grid-gifanim-main', path: 'img/gifanim', count: 28, showCount: 12, ext: 'GIF' },
-        { mainId: 'grid-ziptok-main', path: 'img/ziptok', count: 12, showCount: 12, ext: 'GIF' },
+        { mainId: 'grid-botbanner-main', path: 'img/botbanner', count: 11, ext: 'PNG' },
+        { mainId: 'grid-balloon-main', path: 'img/balloon', count: 52, ext: 'PNG' },
+        { mainId: 'grid-gifanim-main', path: 'img/gifanim', count: 28, ext: 'GIF' },
+        { mainId: 'grid-ziptok-main', path: 'img/ziptok', count: 12, ext: 'GIF' },
         { mainId: 'grid-avatar-main', path: 'img/avatar', count: 5, ext: 'GIF' },
         { mainId: 'grid-other-img-main', path: 'img/other_img', count: 8, ext: 'PNG' },
         { mainId: 'grid-other-gif-main', path: 'img/other_gif', count: 3, ext: 'GIF' }
@@ -883,9 +895,7 @@ function loadImagesDirect() {
                 mainContainer.appendChild(row);
             });
         } else {
-            const limitCount = item.showCount || config.defaultShowCount;
-            const total = Math.min(item.count, limitCount);
-            for (let i = 1; i <= total; i++) {
+            for (let i = 1; i <= item.count; i++) {
                 mainContainer.appendChild(createSampleBox(item, i));
             }
         }
@@ -897,20 +907,35 @@ function loadImagesDirect() {
 document.addEventListener('DOMContentLoaded', loadImagesDirect);
 
 let lastSentHeight = 0;
+function measureHeight() {
+    const docEl = document.documentElement;
+    const bodyEl = document.body;
+    const rects = Array.from(bodyEl ? bodyEl.children : []).map(el => el.getBoundingClientRect());
+    const maxBottom = rects.reduce((max, r) => Math.max(max, r.bottom), 0);
+    const scrollTop = window.scrollY || (docEl ? docEl.scrollTop : 0) || 0;
+    const absoluteBottom = maxBottom > 0 ? Math.ceil(maxBottom + scrollTop + 24) : 0;
+
+    return Math.max(
+        docEl ? docEl.scrollHeight : 0,
+        bodyEl ? bodyEl.scrollHeight : 0,
+        bodyEl ? bodyEl.offsetHeight : 0,
+        absoluteBottom
+    );
+}
+
 function sendHeight() {
-    setTimeout(() => {
-        const height = Math.max(
-            document.documentElement ? document.documentElement.scrollHeight : 0,
-            document.body ? document.body.scrollHeight : 0,
-            document.body ? document.body.offsetHeight : 0
-        );
-        if (height > 0 && Math.abs(height - lastSentHeight) > 2) {
-            lastSentHeight = height;
-            if (window.parent && window.parent !== window) {
-                window.parent.postMessage({ type: 'setHeight', height: height }, '*');
+    [50, 200, 500].forEach(delay => {
+        setTimeout(() => {
+            const height = measureHeight();
+            if (height > 0 && (Math.abs(height - lastSentHeight) > 2 || delay === 200)) {
+                lastSentHeight = height;
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ type: 'setHeight', height: height }, '*');
+                    window.parent.postMessage({ height: height }, '*');
+                }
             }
-        }
-    }, 100);
+        }, delay);
+    });
 }
 
 window.addEventListener('load', sendHeight);
@@ -918,18 +943,16 @@ if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(sendHeight).observe(document.body);
 }
 
-function switchTab(groupId, contentId, index) {
-    const tabContainer = document.getElementById(groupId);
-    if (!tabContainer) return;
-    const buttons = tabContainer.querySelectorAll('.tab-btn');
-    const contentWrapper = document.getElementById(contentId);
-    if (!contentWrapper) return;
-    const panels = contentWrapper.querySelectorAll('.tab-panel');
+function switchAllTab(index) {
+    const tabStack = document.getElementById('all-tabs');
+    const panelWrapper = document.getElementById('all-panels');
+    if (!tabStack || !panelWrapper) return;
 
-    buttons.forEach((btn, i) => {
-        if (btn) btn.classList.toggle('active', i === index);
-        if (panels[i]) panels[i].classList.toggle('active', i === index);
-    });
+    const buttons = tabStack.querySelectorAll('.tab-btn');
+    const panels = panelWrapper.querySelectorAll('.tab-panel');
+
+    buttons.forEach((btn, i) => btn.classList.toggle('active', i === index));
+    panels.forEach((panel, i) => panel.classList.toggle('active', i === index));
     sendHeight();
 }
 
