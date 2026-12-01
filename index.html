@@ -22,7 +22,7 @@
 
         body {
             background-color: transparent;
-            padding: 36px 10px 104px 10px;
+            padding: 36px 10px 36px 10px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -342,7 +342,7 @@
             padding: 25px 20px;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 16px;
         }
 
         .frame-header {
@@ -360,11 +360,144 @@
             border-radius: 24px;
         }
 
-        .category-section {
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            background-color: #FFFFFF;
+            border: 1.5px solid #C8C2FC;
+            border-radius: 18px;
+            padding: 12px 10px;
+        }
+
+        .cat-tab-btn {
+            background-color: #F4F2FF;
+            color: #5247D6;
+            border: 1.5px solid #D3CEFD;
+            border-radius: 12px;
+            padding: 8px 13px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .cat-tab-btn:hover {
+            background-color: #E3DFFE;
+            border-color: #9D96F4;
+        }
+
+        .cat-tab-btn.active {
+            background-color: #9D96F4;
+            color: #FFFFFF;
+            border-color: #9D96F4;
+            box-shadow: 0 2px 8px rgba(157, 150, 244, 0.35);
+        }
+
+        .sample-viewport-card {
             background-color: #FFFFFF;
             border-radius: 18px;
-            padding: 24px 18px;
-            scroll-margin-top: 16px;
+            padding: 18px 14px;
+            position: relative;
+        }
+
+        .sample-scroll-shell {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            display: flex;
+            align-items: stretch;
+        }
+
+        .sample-scroll-body {
+            flex: 1;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 12px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .sample-scroll-body::-webkit-scrollbar {
+            display: none;
+        }
+
+        .sample-scroll-body.no-overflow {
+            padding-right: 0;
+        }
+
+        .cute-scrollbar-track {
+            width: 18px;
+            height: 100%;
+            background-color: #F2F0FF;
+            border: 1.5px solid #DCD7FE;
+            border-radius: 999px;
+            position: relative;
+            flex-shrink: 0;
+            margin-left: 6px;
+            cursor: pointer;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .cute-scrollbar-track.hidden {
+            display: none;
+        }
+
+        .cute-scrollbar-thumb {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 2px;
+            width: 24px;
+            min-height: 44px;
+            background: linear-gradient(180deg, #ABA4FA 0%, #867DF2 100%);
+            border: 2px solid #FFFFFF;
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(82, 71, 214, 0.32);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-size: 10px;
+            font-weight: 800;
+            line-height: 1;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+            transition: background 0.15s ease, transform 0.1s ease;
+        }
+
+        .cute-scrollbar-thumb:hover,
+        .cute-scrollbar-thumb.dragging {
+            background: linear-gradient(180deg, #8F86F6 0%, #6459E0 100%);
+            cursor: grabbing;
+        }
+
+        .cute-scrollbar-thumb::before {
+            content: '▲';
+            font-size: 7px;
+            opacity: 0.9;
+            margin-bottom: 2px;
+        }
+
+        .cute-scrollbar-thumb::after {
+            content: '▼';
+            font-size: 7px;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .category-panel {
+            display: none;
+        }
+
+        .category-panel.active {
+            display: block;
         }
 
         .category-title-wrap {
@@ -385,7 +518,7 @@
 
         .header-group {
             text-align: center;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .price-text {
@@ -398,79 +531,6 @@
             margin-top: 20px;
             padding-top: 15px;
             border-top: 1px dashed #DDD;
-        }
-
-        .bottom-quick-nav {
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 999;
-            background-color: rgba(255, 255, 255, 0.96);
-            border-top: 2px solid #C8C2FC;
-            box-shadow: 0 -4px 14px rgba(82, 71, 214, 0.12);
-            padding: 6px 10px 8px 10px;
-            backdrop-filter: blur(6px);
-        }
-
-        .quick-nav-guide {
-            text-align: center;
-            font-size: 11.5px;
-            font-weight: 800;
-            color: #5247D6;
-            margin-bottom: 5px;
-            letter-spacing: 0.3px;
-        }
-
-        .bottom-quick-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            overflow-x: auto;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-
-        .bottom-quick-inner::-webkit-scrollbar {
-            display: none;
-        }
-
-        .quick-nav-btn {
-            flex: 0 0 auto;
-            background-color: #ECEAFE;
-            color: #5247D6;
-            border: 1px solid #C8C2FC;
-            border-radius: 10px;
-            padding: 7px 11px;
-            font-size: 12.5px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.15s ease;
-        }
-
-        .quick-nav-btn:hover,
-        .quick-nav-btn.active {
-            background-color: #9D96F4;
-            color: #FFFFFF;
-            border-color: #9D96F4;
-        }
-
-        .quick-nav-btn.top-btn {
-            background-color: #7B72E8;
-            color: #FFFFFF;
-            border-color: #6B61DF;
-            font-weight: 800;
-        }
-
-        .quick-nav-btn.top-btn:hover,
-        .quick-nav-btn.top-btn:active,
-        .quick-nav-btn.top-btn.active {
-            background-color: #4A3FC7;
-            color: #FFFFFF;
-            border-color: #3D33B5;
         }
 
         .grid-responsive {
@@ -558,7 +618,7 @@
         .grid-three .sample-box img {
             width: 100%;
             height: auto;
-            max-height: 360px;
+            max-height: 320px;
             object-fit: contain;
             display: block;
         }
@@ -571,13 +631,13 @@
         .grid-single .sample-box {
             width: 100%;
             height: auto;
-            max-height: 500px;
+            max-height: 360px;
             padding: 10px;
         }
         .grid-single .sample-box img {
             width: 100%;
             height: auto;
-            max-height: 480px;
+            max-height: 340px;
             object-fit: contain;
             display: block;
         }
@@ -640,8 +700,11 @@
             .outer-frame { padding: 16px 10px; border-radius: 20px; }
             .grid-wide { grid-template-columns: 1fr; gap: 8px; }
             .process-flow { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-            .quick-nav-btn { padding: 6px 9px; font-size: 12px; }
             .category-title { font-size: 18px; padding: 6px 22px; }
+            .sample-scroll-shell { height: 420px; }
+            .cat-tab-btn { padding: 7px 10px; font-size: 12px; }
+            .cute-scrollbar-track { width: 16px; margin-left: 4px; }
+            .cute-scrollbar-thumb { width: 22px; }
         }
     </style>
 </head>
@@ -732,145 +795,153 @@
     <div class="outer-frame" id="sampleBlock">
         <div class="frame-header"><div class="frame-title-badge">타입 & 샘플 안내</div></div>
 
-        <!-- 0: 글자티콘 -->
-        <section class="category-section" id="sec-0">
-            <div class="category-title-wrap"><div class="category-title">글자티콘</div></div>
-            <div class="header-group"><div class="price-text">개당 0.7</div></div>
-            <div class="grid-responsive" id="grid-texticon-main"></div>
-            <div class="price-sub-section">
-                <div class="header-group"><div class="price-text">움짤 개당 2.0<br><span style="font-size: 12px; color: #777;">(포인트 일러스트가 같이 들어갈 시 +@)</span></div></div>
-                <div class="grid-responsive" id="grid-texticon-gif-main"></div>
-            </div>
-        </section>
-
-        <!-- 1: 구독티콘 -->
-        <section class="category-section" id="sec-1">
-            <div class="category-title-wrap"><div class="category-title">구독티콘</div></div>
-            <div class="header-group"><div class="price-text">얼굴확대 세트 > 3.0 ㅣ 빔 세트 > 2.5</div></div>
-            <div class="badge-set-wrapper" id="grid-subicon-mini-main"></div>
-            <div class="price-sub-section">
-                <div class="header-group"><div class="price-text">개당 1.5</div></div>
-                <div class="grid-responsive" id="grid-subicon-main"></div>
-            </div>
-        </section>
-
-        <!-- 2: 움짤티콘 -->
-        <section class="category-section" id="sec-2">
-            <div class="category-title-wrap"><div class="category-title">움짤티콘</div></div>
-            <div class="header-group"><div class="price-text">개당 3.0</div></div>
-            <div class="grid-responsive" id="grid-gificon-basic-main"></div>
-            <div class="price-sub-section">
-                <div class="header-group"><div class="price-text">복잡 개당 4.0</div></div>
-                <div class="grid-responsive" id="grid-gificon-complex-main"></div>
-            </div>
-        </section>
-
-        <!-- 3: 뱃지 -->
-        <section class="category-section" id="sec-3">
-            <div class="category-title-wrap"><div class="category-title">뱃지</div></div>
-            <div class="header-group"><div class="price-text">개당 1.5 ㅣ 소품변경 1.0 ㅣ 색상변경 0.5</div></div>
-            <div class="badge-set-wrapper" id="grid-badge-main"></div>
-        </section>
-
-        <!-- 4: OGQ -->
-        <section class="category-section" id="sec-4">
-            <div class="category-title-wrap"><div class="category-title">OGQ</div></div>
-            <div class="header-group"><div class="price-text">이모티콘 등록에 필요한 이모티콘24종 + 메인 이미지 + 탭 이미지<br>세트 40.0 ㅣ 움짤 80.0</div></div>
-            <div class="grid-ogq-single" id="grid-ogq-main"></div>
-        </section>
-
-        <!-- 5: 방송화면 / 대기화면 -->
-        <section class="category-section" id="sec-5">
-            <div class="category-title-wrap"><div class="category-title">방송화면/대기화면</div></div>
-            <div class="header-group"><div class="price-text">타입A<br><span style="font-size: 12px; color: #777;">캐릭터+배경 : 7.0~10.0</span></div></div>
-            <div class="grid-wide" id="grid-screen-main"></div>
-            <div class="price-sub-section">
-                <div class="header-group"><div class="price-text">움직임 효과 기본 추가금 2만원부터 시작 ~ @ ⬇</div></div>
-                <div class="grid-wide" id="grid-screen-gif-main"></div>
-            </div>
-            <div class="price-sub-section">
-                <div class="header-group"><div class="price-text">타입B<br><span style="font-size: 12px; color: #777;">앞 테이블+채팅창+배경10.0 ~ @</span></div></div>
-                <div class="grid-wide" id="grid-screen-b-main"></div>
-            </div>
-        </section>
-
-        <!-- 6: 상단배너 / 채널아트 -->
-        <section class="category-section" id="sec-6">
-            <div class="category-title-wrap"><div class="category-title">상단배너/채널아트</div></div>
-            <div class="header-group"><div class="price-text">타입A<br><span style="font-size: 12px; color: #777;">캐릭터 흉상+팬캐릭(인형 등)+글자+패턴 배경 : 6.5~@</span></div></div>
-            <div class="grid-ogq-single" id="grid-topbanner-main"></div>
-            <div class="price-sub-section">
-                <div class="header-group"><div class="price-text">타입B<br><span style="font-size: 12px; color: #777;">캐릭터들+자연물 or 건물 배경 : 7.0~10.0</span></div></div>
-                <div class="grid-ogq-single" id="grid-topbanner-b-main"></div>
-            </div>
-        </section>
-
-        <!-- 7: 하단배너 -->
-        <section class="category-section" id="sec-7">
-            <div class="category-title-wrap"><div class="category-title">하단배너</div></div>
-            <div class="header-group"><div class="price-text">글자 개당 1.0 ㅣ 그림 개당 5.5<br><span style="font-size: 12px; color: #777;">같은 그림에 글자 변경 개당 0.5</span></div></div>
-            <div class="grid-six" id="grid-botbanner-main"></div>
-        </section>
-
-        <!-- 8: 시그니처풍선 -->
-        <section class="category-section" id="sec-8">
-            <div class="category-title-wrap"><div class="category-title">시그니처풍선</div></div>
-            <div class="header-group"><div class="price-text">개당 4.0</div></div>
-            <div class="grid-six" id="grid-balloon-main"></div>
-        </section>
-
-        <!-- 9: 후원움짤 -->
-        <section class="category-section" id="sec-9">
-            <div class="category-title-wrap"><div class="category-title">후원움짤</div></div>
-            <div class="header-group"><div class="price-text">개당 5.0~@</div></div>
-            <div class="grid-six" id="grid-gifanim-main"></div>
-        </section>
-
-        <!-- 10: 짚톡 -->
-        <section class="category-section" id="sec-10">
-            <div class="category-title-wrap"><div class="category-title">짚톡</div></div>
-            <div class="header-group"><div class="price-text">개당 4.0</div></div>
-            <div class="grid-six" id="grid-ziptok-main"></div>
-        </section>
-
-        <!-- 11: 채팅 아바타 -->
-        <section class="category-section" id="sec-11">
-            <div class="category-title-wrap"><div class="category-title">채팅 아바타</div></div>
-            <div class="header-group"><div class="price-text">ㅣ 잼쿠봇 세트(4개) ㅣ​<br>A형 8.0 / B형 12.0<br><br>ㅣ 위플챗 세트(5개) ㅣ​<br>A형 10.5 / B형 15.5</div></div>
-            <div class="grid-single" id="grid-avatar-main"></div>
-        </section>
-
-        <!-- 12: 그 외 -->
-        <section class="category-section" id="sec-12">
-            <div class="category-title-wrap"><div class="category-title">그 외</div></div>
-            <div class="header-group"><div class="price-text">그 외</div></div>
-            <div class="grid-three" id="grid-other-img-main"></div>
-            <div class="price-sub-section">
-                <div class="header-group"><div class="price-text">그 외 (움짤)</div></div>
-                <div class="grid-three" id="grid-other-gif-main"></div>
-            </div>
-        </section>
-    </div>
-
-    <nav class="bottom-quick-nav" aria-label="항목 바로가기">
-        <div class="quick-nav-guide">⬇바로가기 버튼⬇</div>
-        <div class="bottom-quick-inner" id="bottomQuickInner">
-            <button type="button" class="quick-nav-btn" onclick="jumpToSection(0, this)">글자티콘</button>
-            <button type="button" class="quick-nav-btn" onclick="jumpToSection(1, this)">구독티콘</button>
-            <button type="button" class="quick-nav-btn" onclick="jumpToSection(2, this)">움짤티콘</button>
-            <button type="button" class="quick-nav-btn" onclick="jumpToSection(3, this)">뱃지</button>
-            <button type="button" class="quick-nav-btn" onclick="jumpToSection(4, this)">OGQ</button>
-            <button type="button" class="quick-nav-btn" onclick="jumpToSection(5, this)">방송화면</button>
-            <button type="button" class="quick-nav-btn" onclick="jumpToSection(6, this)">상단배너</button>
-            <button type="button" class="quick-nav-btn" onclick="jumpToSection(7, this)">하단배너</button>
-            <button type="button" class="quick-nav-btn" onclick="jumpToSection(8, this)">시그니처풍선</button>
-            <button type="button" class="quick-nav-btn" onclick="jumpToSection(9, this)">후원움짤</button>
-            <button type="button" class="quick-nav-btn" onclick="jumpToSection(10, this)">짚톡</button>
-            <button type="button" class="quick-nav-btn" onclick="jumpToSection(11, this)">채팅아바타</button>
-            <button type="button" class="quick-nav-btn" onclick="jumpToSection(12, this)">그 외</button>
-            <button type="button" class="quick-nav-btn top-btn" onclick="jumpToTop(this)">맨 위로 ↑</button>
+        <div class="category-tabs" id="categoryTabs">
+            <button type="button" class="cat-tab-btn active" onclick="selectCategory(0, this)">글자티콘</button>
+            <button type="button" class="cat-tab-btn" onclick="selectCategory(1, this)">구독티콘</button>
+            <button type="button" class="cat-tab-btn" onclick="selectCategory(2, this)">움짤티콘</button>
+            <button type="button" class="cat-tab-btn" onclick="selectCategory(3, this)">뱃지</button>
+            <button type="button" class="cat-tab-btn" onclick="selectCategory(4, this)">OGQ</button>
+            <button type="button" class="cat-tab-btn" onclick="selectCategory(5, this)">방송화면/대기화면</button>
+            <button type="button" class="cat-tab-btn" onclick="selectCategory(6, this)">상단배너/채널아트</button>
+            <button type="button" class="cat-tab-btn" onclick="selectCategory(7, this)">하단배너</button>
+            <button type="button" class="cat-tab-btn" onclick="selectCategory(8, this)">시그니처풍선</button>
+            <button type="button" class="cat-tab-btn" onclick="selectCategory(9, this)">후원움짤</button>
+            <button type="button" class="cat-tab-btn" onclick="selectCategory(10, this)">짚톡</button>
+            <button type="button" class="cat-tab-btn" onclick="selectCategory(11, this)">채팅 아바타</button>
+            <button type="button" class="cat-tab-btn" onclick="selectCategory(12, this)">그 외</button>
         </div>
-    </nav>
+
+        <div class="sample-viewport-card">
+            <div class="sample-scroll-shell">
+                <div class="sample-scroll-body" id="sampleScrollBody">
+
+                    <!-- 0: 글자티콘 -->
+                    <section class="category-panel active" id="panel-0">
+                        <div class="category-title-wrap"><div class="category-title">글자티콘</div></div>
+                        <div class="header-group"><div class="price-text">개당 0.7</div></div>
+                        <div class="grid-responsive" id="grid-texticon-main"></div>
+                        <div class="price-sub-section">
+                            <div class="header-group"><div class="price-text">움짤 개당 2.0<br><span style="font-size: 12px; color: #777;">(포인트 일러스트가 같이 들어갈 시 +@)</span></div></div>
+                            <div class="grid-responsive" id="grid-texticon-gif-main"></div>
+                        </div>
+                    </section>
+
+                    <!-- 1: 구독티콘 -->
+                    <section class="category-panel" id="panel-1">
+                        <div class="category-title-wrap"><div class="category-title">구독티콘</div></div>
+                        <div class="header-group"><div class="price-text">얼굴확대 세트 > 3.0 ㅣ 빔 세트 > 2.5</div></div>
+                        <div class="badge-set-wrapper" id="grid-subicon-mini-main"></div>
+                        <div class="price-sub-section">
+                            <div class="header-group"><div class="price-text">개당 1.5</div></div>
+                            <div class="grid-responsive" id="grid-subicon-main"></div>
+                        </div>
+                    </section>
+
+                    <!-- 2: 움짤티콘 -->
+                    <section class="category-panel" id="panel-2">
+                        <div class="category-title-wrap"><div class="category-title">움짤티콘</div></div>
+                        <div class="header-group"><div class="price-text">개당 3.0</div></div>
+                        <div class="grid-responsive" id="grid-gificon-basic-main"></div>
+                        <div class="price-sub-section">
+                            <div class="header-group"><div class="price-text">복잡 개당 4.0</div></div>
+                            <div class="grid-responsive" id="grid-gificon-complex-main"></div>
+                        </div>
+                    </section>
+
+                    <!-- 3: 뱃지 -->
+                    <section class="category-panel" id="panel-3">
+                        <div class="category-title-wrap"><div class="category-title">뱃지</div></div>
+                        <div class="header-group"><div class="price-text">개당 1.5 ㅣ 소품변경 1.0 ㅣ 색상변경 0.5</div></div>
+                        <div class="badge-set-wrapper" id="grid-badge-main"></div>
+                    </section>
+
+                    <!-- 4: OGQ -->
+                    <section class="category-panel" id="panel-4">
+                        <div class="category-title-wrap"><div class="category-title">OGQ</div></div>
+                        <div class="header-group"><div class="price-text">이모티콘 등록에 필요한 이모티콘24종 + 메인 이미지 + 탭 이미지<br>세트 40.0 ㅣ 움짤 80.0</div></div>
+                        <div class="grid-ogq-single" id="grid-ogq-main"></div>
+                    </section>
+
+                    <!-- 5: 방송화면 / 대기화면 -->
+                    <section class="category-panel" id="panel-5">
+                        <div class="category-title-wrap"><div class="category-title">방송화면/대기화면</div></div>
+                        <div class="header-group"><div class="price-text">타입A<br><span style="font-size: 12px; color: #777;">캐릭터+배경 : 7.0~10.0</span></div></div>
+                        <div class="grid-wide" id="grid-screen-main"></div>
+                        <div class="price-sub-section">
+                            <div class="header-group"><div class="price-text">움직임 효과 기본 추가금 2만원부터 시작 ~ @ ⬇</div></div>
+                            <div class="grid-wide" id="grid-screen-gif-main"></div>
+                        </div>
+                        <div class="price-sub-section">
+                            <div class="header-group"><div class="price-text">타입B<br><span style="font-size: 12px; color: #777;">앞 테이블+채팅창+배경10.0 ~ @</span></div></div>
+                            <div class="grid-wide" id="grid-screen-b-main"></div>
+                        </div>
+                    </section>
+
+                    <!-- 6: 상단배너 / 채널아트 -->
+                    <section class="category-panel" id="panel-6">
+                        <div class="category-title-wrap"><div class="category-title">상단배너/채널아트</div></div>
+                        <div class="header-group"><div class="price-text">타입A<br><span style="font-size: 12px; color: #777;">캐릭터 흉상+팬캐릭(인형 등)+글자+패턴 배경 : 6.5~@</span></div></div>
+                        <div class="grid-ogq-single" id="grid-topbanner-main"></div>
+                        <div class="price-sub-section">
+                            <div class="header-group"><div class="price-text">타입B<br><span style="font-size: 12px; color: #777;">캐릭터들+자연물 or 건물 배경 : 7.0~10.0</span></div></div>
+                            <div class="grid-ogq-single" id="grid-topbanner-b-main"></div>
+                        </div>
+                    </section>
+
+                    <!-- 7: 하단배너 -->
+                    <section class="category-panel" id="panel-7">
+                        <div class="category-title-wrap"><div class="category-title">하단배너</div></div>
+                        <div class="header-group"><div class="price-text">글자 개당 1.0 ㅣ 그림 개당 5.5<br><span style="font-size: 12px; color: #777;">같은 그림에 글자 변경 개당 0.5</span></div></div>
+                        <div class="grid-six" id="grid-botbanner-main"></div>
+                    </section>
+
+                    <!-- 8: 시그니처풍선 -->
+                    <section class="category-panel" id="panel-8">
+                        <div class="category-title-wrap"><div class="category-title">시그니처풍선</div></div>
+                        <div class="header-group"><div class="price-text">개당 4.0</div></div>
+                        <div class="grid-six" id="grid-balloon-main"></div>
+                    </section>
+
+                    <!-- 9: 후원움짤 -->
+                    <section class="category-panel" id="panel-9">
+                        <div class="category-title-wrap"><div class="category-title">후원움짤</div></div>
+                        <div class="header-group"><div class="price-text">개당 5.0~@</div></div>
+                        <div class="grid-six" id="grid-gifanim-main"></div>
+                    </section>
+
+                    <!-- 10: 짚톡 -->
+                    <section class="category-panel" id="panel-10">
+                        <div class="category-title-wrap"><div class="category-title">짚톡</div></div>
+                        <div class="header-group"><div class="price-text">개당 4.0</div></div>
+                        <div class="grid-six" id="grid-ziptok-main"></div>
+                    </section>
+
+                    <!-- 11: 채팅 아바타 -->
+                    <section class="category-panel" id="panel-11">
+                        <div class="category-title-wrap"><div class="category-title">채팅 아바타</div></div>
+                        <div class="header-group"><div class="price-text">ㅣ 잼쿠봇 세트(4개) ㅣ​<br>A형 8.0 / B형 12.0<br><br>ㅣ 위플챗 세트(5개) ㅣ​<br>A형 10.5 / B형 15.5</div></div>
+                        <div class="grid-single" id="grid-avatar-main"></div>
+                    </section>
+
+                    <!-- 12: 그 외 -->
+                    <section class="category-panel" id="panel-12">
+                        <div class="category-title-wrap"><div class="category-title">그 외</div></div>
+                        <div class="header-group"><div class="price-text">그 외</div></div>
+                        <div class="grid-three" id="grid-other-img-main"></div>
+                        <div class="price-sub-section">
+                            <div class="header-group"><div class="price-text">그 외 (움짤)</div></div>
+                            <div class="grid-three" id="grid-other-gif-main"></div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <div class="cute-scrollbar-track hidden" id="cuteScrollTrack" aria-label="샘플 스크롤 바">
+                    <div class="cute-scrollbar-thumb" id="cuteScrollThumb" title="잡고 위아래로 드래그하세요">✦</div>
+                </div>
+            </div>
+        </div>
+    </div>
 
 <script>
 document.addEventListener('contextmenu', function(e) { e.preventDefault(); }, false);
@@ -1018,7 +1089,7 @@ function createSampleBox(item, imgIndex) {
     imgTag.loading = "lazy";
     imgTag.setAttribute('oncontextmenu', 'return false;');
     imgTag.setAttribute('ondragstart', 'return false;');
-    imgTag.addEventListener('load', sendHeight);
+    imgTag.addEventListener('load', updateCuteScrollbar);
 
     imgTag.onerror = function() {
         if (this.src.endsWith('.' + primaryExt)) {
@@ -1056,7 +1127,127 @@ function loadImagesDirect() {
         }
     });
 
+    updateCuteScrollbar();
     sendHeight();
+}
+
+const scrollBody = document.getElementById('sampleScrollBody');
+const scrollTrack = document.getElementById('cuteScrollTrack');
+const scrollThumb = document.getElementById('cuteScrollThumb');
+
+function updateCuteScrollbar() {
+    if (!scrollBody || !scrollTrack || !scrollThumb) return;
+    const clientH = scrollBody.clientHeight;
+    const scrollH = scrollBody.scrollHeight;
+    const maxScroll = scrollH - clientH;
+
+    if (maxScroll <= 4) {
+        scrollTrack.classList.add('hidden');
+        scrollBody.classList.add('no-overflow');
+        return;
+    }
+
+    scrollTrack.classList.remove('hidden');
+    scrollBody.classList.remove('no-overflow');
+
+    const trackH = scrollTrack.clientHeight;
+    const padding = 4;
+    const usableTrack = Math.max(trackH - padding * 2, 20);
+    const thumbH = Math.max(Math.round((clientH / scrollH) * usableTrack), 46);
+    const maxThumbTop = Math.max(usableTrack - thumbH, 1);
+    const ratio = Math.min(Math.max(scrollBody.scrollTop / maxScroll, 0), 1);
+    const thumbTop = padding + Math.round(ratio * maxThumbTop);
+
+    scrollThumb.style.height = thumbH + 'px';
+    scrollThumb.style.top = thumbTop + 'px';
+}
+
+(function initCuteScrollbarDrag() {
+    if (!scrollBody || !scrollTrack || !scrollThumb) return;
+
+    let isDragging = false;
+    let startY = 0;
+    let startScrollTop = 0;
+
+    scrollBody.addEventListener('scroll', updateCuteScrollbar, { passive: true });
+    window.addEventListener('resize', updateCuteScrollbar);
+
+    function onDragStart(clientY) {
+        isDragging = true;
+        startY = clientY;
+        startScrollTop = scrollBody.scrollTop;
+        scrollThumb.classList.add('dragging');
+    }
+
+    function onDragMove(clientY) {
+        if (!isDragging) return;
+        const deltaY = clientY - startY;
+        const clientH = scrollBody.clientHeight;
+        const scrollH = scrollBody.scrollHeight;
+        const maxScroll = scrollH - clientH;
+        const trackH = scrollTrack.clientHeight;
+        const thumbH = scrollThumb.offsetHeight;
+        const maxThumbTravel = Math.max(trackH - 8 - thumbH, 1);
+
+        scrollBody.scrollTop = startScrollTop + (deltaY / maxThumbTravel) * maxScroll;
+    }
+
+    function onDragEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        scrollThumb.classList.remove('dragging');
+    }
+
+    scrollThumb.addEventListener('mousedown', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        onDragStart(e.clientY);
+    });
+
+    window.addEventListener('mousemove', function(e) {
+        if (!isDragging) return;
+        e.preventDefault();
+        onDragMove(e.clientY);
+    });
+
+    window.addEventListener('mouseup', onDragEnd);
+
+    scrollThumb.addEventListener('touchstart', function(e) {
+        if (!e.touches || !e.touches[0]) return;
+        e.stopPropagation();
+        onDragStart(e.touches[0].clientY);
+    }, { passive: true });
+
+    window.addEventListener('touchmove', function(e) {
+        if (!isDragging || !e.touches || !e.touches[0]) return;
+        onDragMove(e.touches[0].clientY);
+    }, { passive: true });
+
+    window.addEventListener('touchend', onDragEnd);
+
+    scrollTrack.addEventListener('click', function(e) {
+        if (e.target === scrollThumb) return;
+        const rect = scrollTrack.getBoundingClientRect();
+        const clickY = e.clientY - rect.top;
+        const thumbH = scrollThumb.offsetHeight;
+        const ratio = Math.min(Math.max((clickY - thumbH / 2) / Math.max(rect.height - thumbH, 1), 0), 1);
+        scrollBody.scrollTop = ratio * (scrollBody.scrollHeight - scrollBody.clientHeight);
+    });
+})();
+
+function selectCategory(index, btn) {
+    document.querySelectorAll('.cat-tab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    document.querySelectorAll('.category-panel').forEach(p => p.classList.remove('active'));
+    const targetPanel = document.getElementById('panel-' + index);
+    if (targetPanel) targetPanel.classList.add('active');
+
+    if (scrollBody) scrollBody.scrollTop = 0;
+    requestAnimationFrame(() => {
+        updateCuteScrollbar();
+        sendHeight();
+    });
 }
 
 document.addEventListener('DOMContentLoaded', loadImagesDirect);
@@ -1066,11 +1257,10 @@ function measureHeight() {
     const docEl = document.documentElement;
     const bodyEl = document.body;
     const rects = Array.from(bodyEl ? bodyEl.children : [])
-        .filter(el => !el.classList || !el.classList.contains('bottom-quick-nav'))
         .map(el => el.getBoundingClientRect());
     const maxBottom = rects.reduce((max, r) => Math.max(max, r.bottom), 0);
     const scrollTop = window.scrollY || (docEl ? docEl.scrollTop : 0) || 0;
-    const absoluteBottom = maxBottom > 0 ? Math.ceil(maxBottom + scrollTop + 90) : 0;
+    const absoluteBottom = maxBottom > 0 ? Math.ceil(maxBottom + scrollTop + 24) : 0;
 
     return Math.max(
         docEl ? docEl.scrollHeight : 0,
@@ -1095,39 +1285,15 @@ function sendHeight() {
     });
 }
 
-window.addEventListener('load', sendHeight);
+window.addEventListener('load', () => {
+    updateCuteScrollbar();
+    sendHeight();
+});
 if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(sendHeight).observe(document.body);
-}
-
-function setActiveNavButton(btn) {
-    document.querySelectorAll('.quick-nav-btn').forEach(b => b.classList.remove('active'));
-    if (btn) {
-        btn.classList.add('active');
-        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-    }
-}
-
-function jumpToSection(index, btn) {
-    const target = document.getElementById('sec-' + index);
-    if (!target) return;
-    setActiveNavButton(btn);
-
-    try {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } catch (e) {
-        const top = target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - 16;
-        window.scrollTo(0, Math.max(0, top));
-    }
-}
-
-function jumpToTop(btn) {
-    setActiveNavButton(btn);
-    try {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch (e) {
-        window.scrollTo(0, 0);
-    }
+    new ResizeObserver(() => {
+        updateCuteScrollbar();
+        sendHeight();
+    }).observe(document.body);
 }
 
 function copyApplicationForm() {
