@@ -361,25 +361,28 @@
         }
 
         .category-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 7px;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
             background-color: #FFFFFF;
             border: 1.5px solid #C8C2FC;
             border-radius: 18px;
-            padding: 12px 10px;
+            padding: 12px 12px;
         }
 
         .cat-tab-btn {
+            width: 100%;
             background-color: #F4F2FF;
             color: #5247D6;
             border: 1.5px solid #D3CEFD;
             border-radius: 12px;
-            padding: 8px 13px;
+            padding: 8px 6px;
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
             transition: all 0.15s ease;
         }
 
@@ -682,12 +685,14 @@
         }
 
         @media (max-width: 900px) {
+            .category-tabs { grid-template-columns: repeat(5, 1fr); }
             .grid-responsive { grid-template-columns: repeat(8, 1fr); }
             .badge-set-row .sample-box { width: calc((100% - 56px) / 8); }
             .grid-six { grid-template-columns: repeat(5, 1fr); }
         }
 
         @media (max-width: 600px) {
+            .category-tabs { grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 8px; }
             .grid-responsive { grid-template-columns: repeat(5, 1fr); gap: 4px; }
             .badge-set-wrapper { gap: 4px; }
             .badge-set-row { gap: 4px; }
@@ -702,7 +707,7 @@
             .process-flow { grid-template-columns: repeat(2, 1fr); gap: 8px; }
             .category-title { font-size: 18px; padding: 6px 22px; }
             .sample-scroll-shell { height: 420px; }
-            .cat-tab-btn { padding: 7px 10px; font-size: 12px; }
+            .cat-tab-btn { padding: 7px 6px; font-size: 12px; }
             .cute-scrollbar-track { width: 16px; margin-left: 4px; }
             .cute-scrollbar-thumb { width: 22px; }
         }
