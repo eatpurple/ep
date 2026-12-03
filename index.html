@@ -605,6 +605,12 @@
             display: block;
         }
 
+        .grid-six-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
         .grid-three {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -698,6 +704,7 @@
             .badge-set-row { gap: 4px; }
             .badge-set-row .sample-box { width: calc((100% - 16px) / 5); }
             .grid-six { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+            .grid-six-sections { gap: 10px; }
             .grid-three { grid-template-columns: repeat(2, 1fr); gap: 6px; }
             .profile-card { flex-direction: column; text-align: center; }
             .profile-info { padding-top: 0; }
@@ -897,7 +904,7 @@
                     <section class="category-panel" id="panel-7">
                         <div class="category-title-wrap"><div class="category-title">하단배너</div></div>
                         <div class="header-group"><div class="price-text">글자 개당 1.0 ㅣ 그림 개당 5.5<br><span style="font-size: 12px; color: #777;">같은 그림에 글자 변경 개당 0.5</span></div></div>
-                        <div class="grid-six" id="grid-botbanner-main"></div>
+                        <div class="grid-six-sections" id="grid-botbanner-main"></div>
                     </section>
 
                     <!-- 8: 시그니처풍선 -->
@@ -1054,9 +1061,9 @@ document.addEventListener('dragstart', function(e) { e.preventDefault(); }, fals
 const config = {
     items: [
         { mainId: 'grid-texticon-main', path: 'img/texticon', count: 20, ext: 'PNG' },
-        { mainId: 'grid-texticon-gif-main', path: 'img/texticon_gif', count: 10, ext: 'GIF' },
-        { mainId: 'grid-subicon-mini-main', path: 'img/subicon_mini', badgeSets: [9,9,8], ext: 'PNG' },
-        { mainId: 'grid-subicon-main', path: 'img/subicon', count: 184, ext: 'PNG' },
+        { mainId: 'grid-texticon-gif-main', path: 'img/texticon_gif', count: 11, ext: 'GIF' },
+        { mainId: 'grid-subicon-mini-main', path: 'img/subicon_mini', badgeSets: [9,9,10], ext: 'PNG' },
+        { mainId: 'grid-subicon-main', path: 'img/subicon', count: 198, ext: 'PNG' },
         { mainId: 'grid-gificon-basic-main', path: 'img/gifcon_basic', count: 110, ext: 'GIF' },
         { mainId: 'grid-gificon-complex-main', path: 'img/gifcon_complex', count: 33, ext: 'GIF' },
         { mainId: 'grid-badge-main', path: 'img/badge', badgeSets: [7,5,5,6,5,10,10,5,10,8,8,5,5,6,6,5,4,5,5,8,8,6,5,5,5,7,7,10,10,5,6,5,5,5,5], ext: 'PNG' },
@@ -1066,12 +1073,12 @@ const config = {
         { mainId: 'grid-screen-b-main', path: 'img/screen_b', count: 4, ext: 'PNG' },
         { mainId: 'grid-topbanner-main', path: 'img/topbanner', count: 5, ext: 'PNG' },
         { mainId: 'grid-topbanner-b-main', path: 'img/topbanner_b', count: 5, ext: 'PNG' },
-        { mainId: 'grid-botbanner-main', path: 'img/botbanner', count: 11, ext: 'PNG' },
-        { mainId: 'grid-balloon-main', path: 'img/balloon', count: 52, ext: 'PNG' },
+        { mainId: 'grid-botbanner-main', path: 'img/botbanner', sixSectionSets: [2, 14], ext: 'PNG' },
+        { mainId: 'grid-balloon-main', path: 'img/balloon', count: 58, ext: 'PNG' },
         { mainId: 'grid-gifanim-main', path: 'img/gifanim', count: 28, ext: 'GIF' },
-        { mainId: 'grid-ziptok-main', path: 'img/ziptok', count: 12, ext: 'GIF' },
+        { mainId: 'grid-ziptok-main', path: 'img/ziptok', count: 18, ext: 'GIF' },
         { mainId: 'grid-avatar-main', path: 'img/avatar', count: 5, ext: 'GIF' },
-        { mainId: 'grid-other-img-main', path: 'img/other_img', count: 8, ext: 'PNG' },
+        { mainId: 'grid-other-img-main', path: 'img/other_img', count: 12, ext: 'PNG' },
         { mainId: 'grid-other-gif-main', path: 'img/other_gif', count: 3, ext: 'GIF' }
     ]
 };
@@ -1124,6 +1131,17 @@ function loadImagesDirect() {
                     currentImgIndex++;
                 }
                 mainContainer.appendChild(row);
+            });
+        } else if (item.sixSectionSets) {
+            let currentImgIndex = 1;
+            item.sixSectionSets.forEach(sectionSize => {
+                const gridSection = document.createElement('div');
+                gridSection.className = 'grid-six';
+                for (let i = 0; i < sectionSize; i++) {
+                    gridSection.appendChild(createSampleBox(item, currentImgIndex));
+                    currentImgIndex++;
+                }
+                mainContainer.appendChild(gridSection);
             });
         } else {
             for (let i = 1; i <= item.count; i++) {
